@@ -1,615 +1,124 @@
-<div align="center">
+ <p align="center">
+  <img src="banner.svg" alt="Credify Verify" width="100%" />
+</p>
 
-<br/>
+<h1 align="center">Credify Verify</h1>
 
-```txt
- ██████╗██████╗ ███████╗██████╗ ██╗███████╗██╗   ██╗
-██╔════╝██╔══██╗██╔════╝██╔══██╗██║██╔════╝╚██╗ ██╔╝
-██║     ██████╔╝█████╗  ██║  ██║██║█████╗   ╚████╔╝
-██║     ██╔══██╗██╔══╝  ██║  ██║██║██╔══╝    ╚██╔╝
-╚██████╗██║  ██║███████╗██████╔╝██║██║        ██║
- ╚═════╝╚═╝  ╚═╝╚══════╝╚═════╝ ╚═╝╚═╝        ╚═╝
-```
+<p align="center">
+  <strong>Verify certificates issued by <a href="https://github.com/udaycodespace/credify">Credify</a>.</strong>
+</p>
 
-```txt
-██╗   ██╗███████╗██████╗ ██╗███████╗██╗   ██╗
-██║   ██║██╔════╝██╔══██╗██║██╔════╝╚██╗ ██╔╝
-██║   ██║█████╗  ██████╔╝██║█████╗   ╚████╔╝
-╚██╗ ██╔╝██╔══╝  ██╔══██╗██║██╔══╝    ╚██╔╝
- ╚████╔╝ ███████╗██║  ██║██║██║        ██║
-  ╚═══╝  ╚══════╝╚═╝  ╚═╝╚═╝╚═╝        ╚═╝
-```
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Web_Crypto_API-2563EB?style=flat-square&logo=googlechrome&logoColor=white" alt="Web Crypto API" />
+</p>
 
-### Independent Offline Verification Client for Academic Credentials
-
-<br/>
-
-[![Status](https://img.shields.io/badge/status-active-brightgreen?style=for-the-badge)](https://github.com/udaycodespace/credify-verify)
-[![License](https://img.shields.io/badge/license-proprietary-red?style=for-the-badge)](LICENSE)
-[![Last Commit](https://img.shields.io/github/last-commit/udaycodespace/credify-verify?style=for-the-badge)](https://github.com/udaycodespace/credify-verify)
-
-<br/>
-
-[![HTML5](https://img.shields.io/badge/HTML5-Markup-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-Engine-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)](https://pages.github.com/)
-
-<br/>
-
-> **Offline Verification · Deterministic Validation · Independent Trust Boundary**
-
-> Browser-native academic credential verification engine designed for offline validation, tamper detection, and issuer trust verification without backend dependency.
-
-<br/>
-
-[Live Client](https://udaycodespace.github.io/credify-verify/) •
-[Architecture](#-system-architecture) •
-[Verification Workflow](#-verification-workflow) •
-[Deployment](#-deployment) •
-[Roadmap](#-development-roadmap)
-
----
-
-</div>
-
-# 📘 Overview
-
-> [!NOTE]
-> Credify Verify is an independent verification client engineered to validate academic credentials entirely inside the browser without relying on external APIs, centralized infrastructure, or runtime backend systems.
-
-Traditional verification systems commonly fail under:
-- backend downtime
-- API dependency
-- centralized verification bottlenecks
-- institution-side availability issues
-- network instability
-
-Credify Verify removes those dependencies completely.
-
-The verification engine:
-- extracts credential proofs directly in-browser
-- validates issuer trust locally
-- checks credential integrity deterministically
-- works offline for primary verification flows
-- preserves an isolated trust boundary
-
----
-
-# 🎯 Verification Philosophy
+Credify Verify is a browser-based application for checking digital certificate authenticity. Scan a certificate's QR code or open its verification URL to validate the issuer's digital signature and credential data.
 
 > [!IMPORTANT]
-> A verifier that depends completely on an external server is not truly independent verification.
->
-> Credify Verify shifts the verification trust boundary directly to the client runtime.
+> Verification runs locally in the browser. No account or certificate upload is required.
 
----
+## 1. How It Works
 
-# ✨ Core Capabilities
-
-<table>
-<tr>
-
-<td width="33%" valign="top">
-
-## 🔍 Verification Engine
-
-- Client-side PDF parsing
-- QR payload extraction
-- Deterministic proof validation
-- Offline verification flows
-- Tamper detection engine
-- Browser-native execution
-
-</td>
-
-<td width="33%" valign="top">
-
-## 🔐 Trust Model
-
-- Local issuer trust registry
-- Explicit trust boundaries
-- Zero backend dependency
-- No runtime authentication
-- Independent validation logic
-- Offline-first verification
-
-</td>
-
-<td width="33%" valign="top">
-
-## ⚡ Runtime Design
-
-- Zero framework overhead
-- No package managers
-- No external APIs
-- Static deployment architecture
-- Portable browser execution
-- Minimal runtime complexity
-
-</td>
-
-</tr>
-</table>
-
----
-
-# 🏗️ System Architecture
-
-> [!IMPORTANT]
-> The verification engine is intentionally isolated from the credential issuance platform.
->
-> Verification must remain operational even if the issuing infrastructure becomes unavailable.
-
----
-
-## 🔄 Verification Workflow
+Credify signs a verification token when it issues a certificate. The certificate's QR code contains a verification URL with the signed token and credential data. Credify Verify reads this information, retrieves the trusted issuer's public key, and performs the verification checks.
 
 ```mermaid
 flowchart TD
+    A["Credify<br/>Certificate issuance"] --> B["QR Code<br/>Signed verification token"]
+    B --> C["Credify Verify<br/>Read verification URL"]
+    C --> D["Load trusted issuer public key"]
+    D --> E["Verify signature and credential data"]
+    E --> F{"Integrity checks pass?"}
+    F -->|Yes| G["Certificate verified"]
+    F -->|No| H["Verification failed"]
 
-A[Upload Academic PDF]
---> B[Client-side Extraction]
+    classDef issuer fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
+    classDef token fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
+    classDef app fill:#cffafe,stroke:#0891b2,color:#164e63,stroke-width:2px
+    classDef security fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
+    classDef decision fill:#f3f4f6,stroke:#6b7280,color:#111827
+    classDef success fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
+    classDef failure fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
 
-B --> C[QR / Metadata Parsing]
-
-C --> D[Issuer Trust Validation]
-
-D --> E[Anchor Verification]
-
-E --> F{Validation Result}
-
-F -->|Valid| G[Verified]
-
-F -->|Tampered| H[Tampered]
+    class A issuer
+    class B token
+    class C app
+    class D,E security
+    class F decision
+    class G success
+    class H failure
 ```
 
----
-
-## 🌐 Trust Boundary Model
-
-```mermaid
-flowchart TD
-
-User --> Browser
-
-Browser --> PDFExtraction
-Browser --> LocalRegistry
-
-PDFExtraction --> ValidationEngine
-
-LocalRegistry --> ValidationEngine
-
-ValidationEngine --> VerificationResult
-```
-
----
-
-## 🔐 Verification Isolation Model
-
-```mermaid
-flowchart TD
-
-A[Credify Issuance Platform]
-B[Blockchain Network]
-C[Credify Verify Client]
-
-A -. Independent Boundary .-> C
-B -. Independent Boundary .-> C
-
-C --> D[Offline Verification Runtime]
-```
-
----
-
-# 🧠 Architecture Principles
-
-<table>
-<tr>
-<th>Principle</th>
-<th>Why It Exists</th>
-</tr>
-
-<tr>
-<td><strong>Offline Verification</strong></td>
-<td>Verification must continue functioning without internet or backend availability.</td>
-</tr>
-
-<tr>
-<td><strong>Independent Trust Boundary</strong></td>
-<td>Validation logic remains operational independently from issuance infrastructure.</td>
-</tr>
-
-<tr>
-<td><strong>Deterministic Validation</strong></td>
-<td>Verification results remain predictable, explainable, and reproducible.</td>
-</tr>
-
-<tr>
-<td><strong>Zero Dependency Runtime</strong></td>
-<td>Reducing runtime complexity improves portability and maintainability.</td>
-</tr>
-
-<tr>
-<td><strong>Explicit Trust Mapping</strong></td>
-<td>Issuer trust relationships remain human-readable and auditable.</td>
-</tr>
-
-</table>
-
----
-
-# ⚙️ Verification Workflow
-
-## 📌 End-to-End Validation Lifecycle
-
-```mermaid
-sequenceDiagram
-
-participant User
-participant Browser
-participant Registry
-participant Validator
-
-User->>Browser: Upload PDF
-
-Browser->>Validator: Extract proof payload
-
-Validator->>Registry: Validate issuer trust
-
-Validator-->>Browser: Verification verdict
-
-Browser-->>User: Verified / Tampered
-```
-
----
-
-# 🔬 Core Mechanics
-
-<table>
-<tr>
-
-<td width="50%" valign="top">
-
-## 📄 Client-Side Extraction
-
-- Parses academic PDFs directly in-memory
-- Extracts embedded metadata
-- Detects QR payloads
-- Avoids external processing pipelines
-- Preserves local-only execution
-
-</td>
-
-<td width="50%" valign="top">
-
-## 🔐 Deterministic Validation
-
-- Validates issuer identity
-- Checks trust registry mappings
-- Produces binary verification verdicts
-- Detects tampered payloads
-- Preserves audit-friendly verification
-
-</td>
-
-</tr>
-</table>
-
----
-
-# 🧩 Technical Stack
-
-<div align="center">
-
-## Frontend
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Structure & rendering |
-| CSS3 | Interface styling |
-| Vanilla JavaScript | Verification engine |
-| Browser APIs | File extraction & parsing |
-
----
-
-## Runtime Architecture
-
-| Layer | Decision |
-|---|---|
-| Backend | None |
-| Database | None |
-| Authentication | None |
-| APIs | None |
-| Deployment | Static hosting |
-
----
-
-## Verification Infrastructure
-
-| Component | Purpose |
-|---|---|
-| `trusted_issuers.json` | Local trust registry |
-| QR Payloads | Verification anchors |
-| Browser Memory Runtime | Local verification |
-| Static Assets | Offline-first execution |
-
-</div>
-
----
-
-# ⚠️ Engineering Challenges
-
-## 📄 In-Browser PDF Parsing
-
-> [!WARNING]
-> Most browser-side PDF tooling introduces unnecessary runtime weight and inconsistent parsing behavior across edge-case academic documents.
-
-### Engineering Decisions
-
-- lightweight extraction pipeline
-- targeted academic document parsing
-- reduced dependency footprint
-- minimized runtime complexity
-- browser-native execution
-
----
-
-## 🔐 Trust Model Tradeoffs
+## 2. Verification Checks
+
+| Check | Method | Purpose |
+|---|---|---|
+| Issuer | Trusted issuer registry | Identify the certificate issuer |
+| Signature | RSA-PSS (PS256) | Validate the signed token |
+| Credential ID | Token and URL comparison | Confirm the credential reference |
+| Payload | SHA-256 digest | Detect changes to credential data |
+| Timestamp | 48-hour age check | Identify older credentials |
 
 > [!NOTE]
-> A local trust registry is operationally simple but does not provide complete cryptographic trust finality.
+> The timestamp check is informational and separate from cryptographic verification. An older certificate can still pass the signature and payload checks.
 
-### Future Direction
+## 3. Run Locally
 
-- signed trust registries
-- issuer key rotation
-- remote signature validation
-- distributed trust synchronization
-- enterprise-grade verification controls
+**Requirements:** Python 3 and a modern browser.
 
----
-
-# 🖼️ Interface Overview
-
-## 📄 Scan Interface
-
-<p align="center">
-  <img src="./assets/screens/scan.png" width="100%" />
-</p>
-
----
-
-## ✅ Verification Success
-
-<p align="center">
-  <img src="./assets/screens/result.png" width="100%" />
-</p>
-
----
-
-## ⚠️ Tampered Detection
-
-<p align="center">
-  <img src="./assets/screens/tampered.png" width="100%" />
-</p>
-
----
-
-## 📘 Information & Documentation
-
-<p align="center">
-  <img src="./assets/screens/info.png" width="100%" />
-</p>
-
----
-
-# 🚀 Deployment
-
-> [!TIP]
-> Since the system is fully static and dependency-free, deployment can be performed on nearly any static hosting provider.
-
----
-
-## Requirements
-
-- Chrome
-- Edge
-- Firefox
-- Modern browser with File API support
-
----
-
-## Local Development
+Start the local HTTP server from the project directory:
 
 ```bash
-# Clone repository
-git clone https://github.com/udaycodespace/credify-verify.git
-
-cd credify-verify
-
-# Start local server
 python -m http.server 8000
 ```
 
----
+Open the application:
 
-## Application Endpoint
-
-```txt
+```text
 http://localhost:8000
 ```
 
----
+> [!TIP]
+> Use `localhost` instead of opening `index.html` directly. Camera access and the Web Crypto API require a secure context.
 
-# 📂 Project Structure
+## 4. Trusted Issuers
 
-```text
-credify-verify/
-│
-├── index.html
-│
-├── data/
-│   └── trusted_issuers.json
-│
-├── js/
-│   └── app.js
-│
-├── pages/
-│   ├── scan.html
-│   ├── result.html
-│   └── tampered.html
-│
-└── assets/
-```
+The application uses `assets/data/trusted_issuers.json` to identify issuers and retrieve their public keys. Add an issuer's public key to this registry to enable verification for that issuer.
 
----
+| Field | Description | Requirement |
+|---|---|---|
+| Issuer DID | Unique issuer identifier | Must match token `iss` |
+| `name` | Issuer display name | Institution name |
+| `algorithm` | Signature algorithm | `PS256` |
+| `publicKeyPem` | Issuer public key | PEM-encoded key |
 
-# 🧪 Validation Scenarios
+## 5. Project Structure
 
-## Supported Flows
+| Path | Purpose | Details |
+|---|---|---|
+| `index.html` | Landing page | Verification entry point |
+| `pages/scan.html` | QR scanner | Reads certificate QR codes |
+| `pages/result.html` | Result page | Displays verification results |
+| `pages/tampered.html` | Failure page | Displays failed verification |
+| `pages/info/` | Information pages | Privacy, trust, and support |
+| `assets/js/app.js` | Application logic | Scanning and verification |
+| `assets/css/style.css` | Styling | Application styles |
+| `assets/data/trusted_issuers.json` | Issuer registry | Trusted public keys |
 
-- Offline PDF verification
-- QR proof validation
-- Issuer trust matching
-- Tampered credential detection
-- Air-gapped institutional verification
+## 6. Technology Stack
 
----
-
-## Failure Detection
-
-- Unknown issuer
-- Invalid proof payload
-- Missing trust mapping
-- Corrupted metadata
-- Modified credential structure
+| Technology | Usage |
+|---|---|
+| HTML, CSS, JavaScript | Application interface and logic |
+| Web Crypto API | RSA-PSS and SHA-256 verification |
+| ZXing | QR code scanning |
+| DecompressionStream / pako | Credential data decompression |
+| sessionStorage | Temporary verification state |
 
 ---
 
-# 🛠️ Troubleshooting
+## Related Project
 
-> [!WARNING]
-> Browser security restrictions can block local file access if the project is opened directly through the filesystem.
-
----
-
-## Common Issues
-
-### Unknown Issuer
-
-The issuer metadata or public key is missing from:
-
-```txt
-data/trusted_issuers.json
-```
-
----
-
-### Browser Blocking APIs
-
-Never open:
-
-```txt
-index.html
-```
-
-directly through:
-
-```txt
-file://
-```
-
-Always use a local HTTP server.
-
----
-
-# 🛣️ Development Roadmap
-
-## Planned Enhancements
-
-- Client-side RSA signature verification
-- Signed issuer trust registries
-- Dynamic issuer key rotation
-- End-to-end testing pipeline
-- GitHub Pages CI/CD integration
-- Enhanced tamper heuristics
-- Blockchain anchor synchronization
-
----
-
-# 👥 Governance & Access
-
-> [!IMPORTANT]
-> Structural modifications affecting the trust model or validation engine require architectural review before integration.
-
----
-
-## Contribution Model
-
-- Architecture-first review process
-- Validation-focused contributions
-- Controlled trust-boundary modifications
-- Deterministic verification guarantees
-
----
-
-# 👨‍💻 System Architect
-
-<div align="center">
-
-<table>
-<tr>
-
-<td align="center">
-
-<a href="https://github.com/udaycodespace">
-<img src="https://github.com/udaycodespace.png" width="110px;" alt="udaycodespace"/>
-
-### Somapuram Uday
-</a>
-
-`Architecture`
-`Verification Engine`
-`Frontend`
-`Trust Model`
-
-💻 ⚡ 🔐
-
-</td>
-
-</tr>
-</table>
-
-</div>
-
----
-
-# 📜 License
-
-> [!NOTE]
-> Proprietary — All rights reserved.
-
-See:
-
-```txt
-LICENSE
-```
-
-for usage restrictions and ownership details.
-
----
-
-<div align="center">
-
-<br/>
-
-**Built as an independent verification boundary for the Credify ecosystem**
-
-<br/>
-
-*Offline-first · Deterministic · Dependency-free*
-
-<br/>
-
-</div>
+[**Credify**](https://github.com/udaycodespace/credify) is the certificate issuing application. Credify Verify validates certificates issued through it.
