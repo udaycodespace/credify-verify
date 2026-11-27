@@ -20,7 +20,16 @@ Credify Verify is a browser-based application for checking digital certificate a
 > [!IMPORTANT]
 > Verification runs locally in the browser. No account or certificate upload is required.
 
-## 1. How It Works
+## Contents
+
+- [How It Works](#how-it-works)
+- [Run Locally](#run-locally)
+- [Verification Checks](#verification-checks)
+- [Trusted Issuers](#trusted-issuers)
+- [Project Structure](#project-structure)
+- [Technology Stack](#technology-stack)
+
+## How It Works
 
 Credify signs a verification token when it issues a certificate. The certificate's QR code contains a verification URL with the signed token and credential data. Credify Verify reads this information, retrieves the trusted issuer's public key, and performs the verification checks.
 
@@ -51,7 +60,22 @@ flowchart TD
     class H failure
 ```
 
-## 2. Verification Checks
+## Run Locally
+
+**Requirements:** Python 3 and a modern browser.
+
+Start the local server from the project directory:
+
+```bash
+python -m http.server 8000
+```
+
+Open [http://localhost:8000](http://localhost:8000).
+
+> [!TIP]
+> Use `localhost` instead of opening `index.html` directly. Camera access and the Web Crypto API require a secure context.
+
+## Verification Checks
 
 | Check | Method | Purpose |
 |---|---|---|
@@ -64,28 +88,32 @@ flowchart TD
 > [!NOTE]
 > The timestamp check is informational and separate from cryptographic verification. An older certificate can still pass the signature and payload checks.
 
-## 3. Run Locally
+<details>
+<summary><strong>View verification details</strong></summary>
 
-**Requirements:** Python 3 and a modern browser.
-
-Start the local HTTP server from the project directory:
-
-```bash
-python -m http.server 8000
-```
-
-Open the application:
+The verification token uses compact JWS format:
 
 ```text
-http://localhost:8000
+header.payload.signature
 ```
 
-> [!TIP]
-> Use `localhost` instead of opening `index.html` directly. Camera access and the Web Crypto API require a secure context.
+| Parameter | Description | Required |
+|---|---|---|
+| `id` | Credential ID | Yes |
+| `qk` | Signed JWS token | Yes |
+| `qd` | Encoded credential data | No |
+| `gt` | Generation timestamp | No |
 
-## 4. Trusted Issuers
+The token payload contains the issuer identifier (`iss`), credential ID (`cid`), and credential digest (`pd`).
 
-The application uses `assets/data/trusted_issuers.json` to identify issuers and retrieve their public keys. Add an issuer's public key to this registry to enable verification for that issuer.
+</details>
+
+## Trusted Issuers
+
+The application uses `assets/data/trusted_issuers.json` to identify issuers and retrieve their public keys.
+
+<details>
+<summary><strong>View issuer registry format</strong></summary>
 
 | Field | Description | Requirement |
 |---|---|---|
@@ -94,7 +122,27 @@ The application uses `assets/data/trusted_issuers.json` to identify issuers and 
 | `algorithm` | Signature algorithm | `PS256` |
 | `publicKeyPem` | Issuer public key | PEM-encoded key |
 
-## 5. Project Structure
+Example:
+
+```json
+{
+  "version": 1,
+  "issuers": {
+    "did:edu:your-institution": {
+      "name": "Your Institution",
+      "algorithm": "PS256",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----\n"
+    }
+  }
+}
+```
+
+</details>
+
+## Project Structure
+
+<details>
+<summary><strong>View project files</strong></summary>
 
 | Path | Purpose | Details |
 |---|---|---|
@@ -107,7 +155,9 @@ The application uses `assets/data/trusted_issuers.json` to identify issuers and 
 | `assets/css/style.css` | Styling | Application styles |
 | `assets/data/trusted_issuers.json` | Issuer registry | Trusted public keys |
 
-## 6. Technology Stack
+</details>
+
+## Technology Stack
 
 | Technology | Usage |
 |---|---|
