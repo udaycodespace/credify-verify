@@ -1,128 +1,140 @@
- <p align="center">
-  <img src="banner.svg" alt="Credify Verify" width="100%" />
-</p>
-
-<h1 align="center">Credify Verify</h1>
-
 <p align="center">
-  <strong>Verify certificates issued by <a href="https://github.com/udaycodespace/credify">Credify</a>.</strong>
+  <img src="banner.svg" alt="Credify Verify" width="100%">
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Web_Crypto_API-2563EB?style=flat-square&logo=googlechrome&logoColor=white" alt="Web Crypto API" />
+  <img alt="stack" src="https://img.shields.io/badge/stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-0f766e?style=flat-square">
+  <img alt="signature" src="https://img.shields.io/badge/signature-RSA--PSS%20PS256-2563eb?style=flat-square">
+  <img alt="backend" src="https://img.shields.io/badge/backend-none-7c3aed?style=flat-square">
+  <img alt="uploads" src="https://img.shields.io/badge/data%20uploaded-zero-16a34a?style=flat-square">
 </p>
 
-Credify Verify is a browser-based application for checking digital certificate authenticity. Scan a certificate's QR code or open its verification URL to validate the issuer's digital signature and credential data.
+Credify Verify is a standalone web app that checks certificates issued by **Credify**. Scan the QR on a certificate and your browser verifies the issuer's signature. No server, no login, no upload.
 
-> [!IMPORTANT]
-> Verification runs locally in the browser. No account or certificate upload is required.
-
-## Contents
-
-- [How It Works](#how-it-works)
-- [Run Locally](#run-locally)
-- [Verification Checks](#verification-checks)
-- [Trusted Issuers](#trusted-issuers)
-- [Project Structure](#project-structure)
-- [Technology Stack](#technology-stack)
-
-## How It Works
-
-Credify signs a verification token when it issues a certificate. The certificate's QR code contains a verification URL with the signed token and credential data. Credify Verify reads this information, retrieves the trusted issuer's public key, and performs the verification checks.
+## How it fits
 
 ```mermaid
-flowchart TD
-    A["Credify<br/>Certificate issuance"] --> B["QR Code<br/>Signed verification token"]
-    B --> C["Credify Verify<br/>Read verification URL"]
-    C --> D["Load trusted issuer public key"]
-    D --> E["Verify signature and credential data"]
-    E --> F{"Integrity checks pass?"}
-    F -->|Yes| G["Certificate verified"]
-    F -->|No| H["Verification failed"]
+flowchart LR
+    A([Credify<br/>issues + signs]):::issue --> B[Certificate<br/>with QR]:::doc
+    B --> C([Employer<br/>scans QR]):::user
+    C --> D{{Credify Verify<br/>checks in browser}}:::verify
+    K[(trusted_issuers.json<br/>public keys)]:::keys --> D
+    D -->|all checks pass| E[Verified]:::ok
+    D -->|any check fails| F[Not verified]:::bad
 
-    classDef issuer fill:#dbeafe,stroke:#2563eb,color:#1e3a8a,stroke-width:2px
-    classDef token fill:#fef3c7,stroke:#d97706,color:#78350f,stroke-width:2px
-    classDef app fill:#cffafe,stroke:#0891b2,color:#164e63,stroke-width:2px
-    classDef security fill:#ede9fe,stroke:#7c3aed,color:#4c1d95,stroke-width:2px
-    classDef decision fill:#f3f4f6,stroke:#6b7280,color:#111827
-    classDef success fill:#dcfce7,stroke:#16a34a,color:#14532d,stroke-width:2px
-    classDef failure fill:#fee2e2,stroke:#dc2626,color:#7f1d1d,stroke-width:2px
-
-    class A issuer
-    class B token
-    class C app
-    class D,E security
-    class F decision
-    class G success
-    class H failure
+    classDef issue fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef doc fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef user fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef verify fill:#ccfbf1,stroke:#0f766e,color:#134e4a,stroke-width:2px
+    classDef keys fill:#e2e8f0,stroke:#475569,color:#0f172a
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
 ```
 
-## Run Locally
+## Verification steps
 
-**Requirements:** Python 3 and a modern browser.
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Verifier
+    participant S as Scan page
+    participant V as verify.js
+    participant K as Issuer keys
 
-Start the local server from the project directory:
+    U->>S: Scan QR or paste link
+    S->>V: QR text
+    rect rgb(204, 251, 241)
+    V->>K: Look up issuer key
+    V->>V: Check RSA-PSS signature
+    V->>V: Match credential ID
+    V->>V: Match details digest
+    end
+    rect rgb(254, 243, 199)
+    V->>V: Check 48 hour freshness
+    end
+    alt every check passes
+        V-->>U: Verified, with details
+    else a check fails
+        V-->>U: Not verified, with reason
+    end
+```
+
+## Checks
+
+| Check | Fails when | Outcome |
+|:--|:--|:--|
+| Token format | `qk` is not a three-part signed token | 🔴 Rejected |
+| Trusted issuer | `iss` is not in `trusted_issuers.json` | 🔴 Rejected |
+| Signature | RSA-PSS does not verify against the issuer key | 🔴 Rejected |
+| Credential ID | `cid` in the token differs from `id` in the link | 🔴 Rejected |
+| Details intact | SHA-256 of `qd` differs from the signed `pd` | 🔴 Rejected |
+| Freshness | QR is older than 48 hours | 🟠 Verified, flagged as old |
+| Host | Link host is not on the known list | ⚪ Shown for information only |
+
+## States
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Scanning
+    Scanning --> Checking: QR found
+    Scanning --> Scanning: 20s timeout, retry
+    Checking --> Verified: all pass, under 48h
+    Checking --> Old: all pass, over 48h
+    Checking --> Rejected: any check fails
+    Verified --> [*]
+    Old --> [*]
+    Rejected --> Scanning: scan again
+
+    classDef good fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef warn fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    class Verified good
+    class Old warn
+    class Rejected bad
+```
+
+## QR format
+
+The QR holds a link with these parameters.
+
+| Param | Required | Meaning |
+|:--|:--:|:--|
+| `id` | ✅ | Credential ID |
+| `qk` | ✅ | Signed token, `header.payload.signature`, base64url |
+| `qd` | | Credential details, base64url JSON, optionally gzip |
+| `gt` | | Generated-at time in Unix seconds |
+
+Token claims used: `iss` issuer DID, `cid` credential ID, `pd` SHA-256 of the details text, and optionally `gt` or `iat` for a signed timestamp. A signed timestamp is preferred over the unsigned `gt` in the link.
+
+## Project
+
+| Path | Purpose |
+|:--|:--|
+| `index.html` | Home |
+| `pages/scan.html` | Camera scan and paste-link fallback |
+| `pages/result.html` | Verified result, details and checks |
+| `pages/rejected.html` | Failure reason and checks |
+| `pages/info/` | Privacy, how it works, help |
+| `assets/js/verify.js` | Parsing, crypto and verification, no DOM code |
+| `assets/js/ui.js` | Page behaviour and rendering |
+| `assets/js/issuers-fallback.js` | Built-in issuer keys if the JSON cannot load |
+| `assets/data/trusted_issuers.json` | Issuer registry |
+| `assets/logo.svg`, `banner.svg` | Brand assets |
+
+## Run
+
+Camera access needs HTTPS or `localhost`.
 
 ```bash
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Open `http://localhost:8000`. Any static host works.
 
-> [!TIP]
-> Use `localhost` instead of opening `index.html` directly. Camera access and the Web Crypto API require a secure context.
+## Add an issuer
 
-## Verification Checks
-
-| Check | Method | Purpose |
-|---|---|---|
-| Issuer | Trusted issuer registry | Identify the certificate issuer |
-| Signature | RSA-PSS (PS256) | Validate the signed token |
-| Credential ID | Token and URL comparison | Confirm the credential reference |
-| Payload | SHA-256 digest | Detect changes to credential data |
-| Timestamp | 48-hour age check | Identify older credentials |
-
-> [!NOTE]
-> The timestamp check is informational and separate from cryptographic verification. An older certificate can still pass the signature and payload checks.
-
-<details>
-<summary><strong>View verification details</strong></summary>
-
-The verification token uses compact JWS format:
-
-```text
-header.payload.signature
-```
-
-| Parameter | Description | Required |
-|---|---|---|
-| `id` | Credential ID | Yes |
-| `qk` | Signed JWS token | Yes |
-| `qd` | Encoded credential data | No |
-| `gt` | Generation timestamp | No |
-
-The token payload contains the issuer identifier (`iss`), credential ID (`cid`), and credential digest (`pd`).
-
-</details>
-
-## Trusted Issuers
-
-The application uses `assets/data/trusted_issuers.json` to identify issuers and retrieve their public keys.
-
-<details>
-<summary><strong>View issuer registry format</strong></summary>
-
-| Field | Description | Requirement |
-|---|---|---|
-| Issuer DID | Unique issuer identifier | Must match token `iss` |
-| `name` | Issuer display name | Institution name |
-| `algorithm` | Signature algorithm | `PS256` |
-| `publicKeyPem` | Issuer public key | PEM-encoded key |
-
-Example:
+Add an entry to `assets/data/trusted_issuers.json` and mirror it in `assets/js/issuers-fallback.js`.
 
 ```json
 {
@@ -137,38 +149,19 @@ Example:
 }
 ```
 
-</details>
+## Built with
 
-## Project Structure
+| Need | Used |
+|:--|:--|
+| Signature check | Web Crypto API |
+| QR reading | [ZXing](https://github.com/zxing-js/library) 0.21.3 |
+| Gzip fallback | [pako](https://github.com/nodeca/pako) 2.1.0 |
+| Result handoff | `sessionStorage`, cleared when the tab closes |
 
-<details>
-<summary><strong>View project files</strong></summary>
+## Limits
 
-| Path | Purpose | Details |
-|---|---|---|
-| `index.html` | Landing page | Verification entry point |
-| `pages/scan.html` | QR scanner | Reads certificate QR codes |
-| `pages/result.html` | Result page | Displays verification results |
-| `pages/tampered.html` | Failure page | Displays failed verification |
-| `pages/info/` | Information pages | Privacy, trust, and support |
-| `assets/js/app.js` | Application logic | Scanning and verification |
-| `assets/css/style.css` | Styling | Application styles |
-| `assets/data/trusted_issuers.json` | Issuer registry | Trusted public keys |
-
-</details>
-
-## Technology Stack
-
-| Technology | Usage |
-|---|---|
-| HTML, CSS, JavaScript | Application interface and logic |
-| Web Crypto API | RSA-PSS and SHA-256 verification |
-| ZXing | QR code scanning |
-| DecompressionStream / pako | Credential data decompression |
-| sessionStorage | Temporary verification state |
-
----
-
-## Related Project
-
-[**Credify**](https://github.com/udaycodespace/credify) is the certificate issuing application. Credify Verify validates certificates issued through it.
+| Limit | Detail |
+|:--|:--|
+| Network on first load | The two libraries come from a CDN. Vendor them for fully offline use |
+| Unsigned timestamp | If the token has no `gt` or `iat`, freshness uses the link value, which is not signed |
+| Identity | A pass proves the issuer signed it, not that the person showing it is the holder |

@@ -1,48 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Credify Verify | Trust Framework</title>
-<link rel="stylesheet" href="../../assets/css/style.css"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Credify Verify</title>
+<meta name="description" content="Verify certificates issued by Credify. The signature is checked in your browser.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
-<body class="site-page" data-page="trust">
-<canvas id="matrixRain" class="matrix-rain" aria-hidden="true"></canvas>
-<div class="home-noise"></div>
-
-<div class="info-shell">
-  <header class="page-hero">
-    <div class="home-brand-row">
-      <div class="logo">C</div>
-      <span class="home-brand-text">Credify</span>
-    </div>
-    <div class="badge home-badge">Trust Framework</div>
-    <h1 class="home-title">Verification Model</h1>
-  </header>
-
-  <section class="info-card">
-    <h2>How Trust is Established</h2>
-    <ul>
-      <li>Issuer identity is anchored to trusted DID keys.</li>
-      <li>QR token signatures are validated with RSA-PSS (PS256 profile).</li>
-      <li>Credential ID integrity is cross-checked between URL and token payload.</li>
-      <li>Optional payload digest binding guards against QR payload tampering.</li>
-      <li>Validity window checks enforce QR freshness using generated timestamp.</li>
-    </ul>
-    <p>These checks are performed locally in-browser before the result screen is rendered.</p>
-  </section>
-
-  <div class="page-nav-back"><a href="../../index.html">← Back to Home</a></div>
-
-  <footer class="home-footer">
-    <nav class="home-footer-links" aria-label="Footer links">
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="trust.html">Trust Framework</a>
-      <a href="support.html">Support</a>
+<body data-page="info" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0f766e"/><path d="M42.7 22.5A14.5 14.5 0 1 0 42.7 41.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M25.5 32.5l5 5 9-10.5" fill="none" stroke="#99f6e4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Credify <span>Verify</span></span></a>
+    <nav aria-label="Main">
+      <a href="../../pages/scan.html">Scan</a>
+      <a href="../../pages/info/trust.html" aria-current="page">How it works</a>
+      <a href="../../pages/info/support.html">Help</a>
     </nav>
-  </footer>
-</div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap-narrow prose">
+<div class="page-head"><h1>How it works</h1></div>
 
-<script src="../../assets/js/app.js"></script>
+<h2>What a pass means</h2>
+<p>A credential is verified only when every check below succeeds. If one fails, the result is rejected.</p>
+<ul>
+  <li><strong>Trusted issuer.</strong> The token names an issuer whose public key is in this app's key list.</li>
+  <li><strong>Signature.</strong> The token's RSA-PSS signature (PS256) is valid for that key, so only the issuer could have produced it.</li>
+  <li><strong>Credential ID.</strong> The ID in the link matches the ID inside the signed token.</li>
+  <li><strong>Details intact.</strong> When the token carries a digest, the credential details must hash to it. Edited details fail.</li>
+  <li><strong>Freshness.</strong> A QR older than 48 hours is flagged as old. It is still genuine, but you should ask for a new one.</li>
+</ul>
+<h2>What it does not mean</h2>
+<p>A verified result confirms the issuer signed this credential. It does not confirm that the person showing it is the holder, so check their identity separately.</p>
+<h2>Where trust comes from</h2>
+<p>Trust comes from the issuer's key, not from the web address the link opens on. The address is shown for information only.</p>
+<p class="back"><a href="../../index.html">Back to home</a></p>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Checks run in your browser. Nothing is uploaded.</p>
+    <nav aria-label="Footer">
+      <a href="../../pages/info/privacy.html">Privacy</a>
+      <a href="../../pages/info/trust.html">How it works</a>
+      <a href="../../pages/info/support.html">Help</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

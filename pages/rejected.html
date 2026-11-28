@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not verified | Credify Verify</title>
+<meta name="description" content="Verify certificates issued by Credify. The signature is checked in your browser.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-page="rejected" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0f766e"/><path d="M42.7 22.5A14.5 14.5 0 1 0 42.7 41.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round"/><path d="M25.5 32.5l5 5 9-10.5" fill="none" stroke="#99f6e4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Credify <span>Verify</span></span></a>
+    <nav aria-label="Main">
+      <a href="../pages/scan.html">Scan</a>
+      <a href="../pages/info/trust.html">How it works</a>
+      <a href="../pages/info/support.html">Help</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap-narrow">
+  <section class="verdict" data-tone="bad">
+    <span class="verdict-icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <div>
+      <h1>Not verified</h1>
+      <p id="reason">The credential did not pass verification.</p>
+    </div>
+  </section>
+  <section class="panel" id="rejectedChecksWrap">
+    <h2>What was checked</h2>
+    <ul class="checks" id="rejectedChecks"></ul>
+  </section>
+  <section class="panel">
+    <h2>What to do</h2>
+    <p>Do not accept this credential yet. Ask the holder to download a fresh certificate from Credify and scan it again. If it fails a second time, treat it as suspect and tell the issuing institution.</p>
+  </section>
+  <div class="next">
+    <a class="btn btn-primary" href="scan.html">Scan again</a>
+    <a class="btn btn-secondary" href="../index.html">Home</a>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Checks run in your browser. Nothing is uploaded.</p>
+    <nav aria-label="Footer">
+      <a href="../pages/info/privacy.html">Privacy</a>
+      <a href="../pages/info/trust.html">How it works</a>
+      <a href="../pages/info/support.html">Help</a>
+    </nav>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+<script src="../assets/js/issuers-fallback.js"></script>
+<script src="../assets/js/verify.js"></script>
+<script src="../assets/js/ui.js"></script>
+</body>
+</html>
