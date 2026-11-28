@@ -9,7 +9,7 @@
   <img alt="uploads" src="https://img.shields.io/badge/data%20uploaded-zero-16a34a?style=flat-square">
 </p>
 
-Credify Verify is a standalone web app that checks certificates issued by **Credify**. Scan the QR on a certificate and your browser verifies the issuer's signature. No server, no login, no upload.
+Credify Verify is a standalone web app that checks certificates issued by [Credify](https://github.com/udaycodespace/credify). Scan the QR on a certificate and your browser verifies the issuer's signature. No server, no login, no upload.
 
 ## How it fits
 
@@ -165,3 +165,7 @@ Add an entry to `assets/data/trusted_issuers.json` and mirror it in `assets/js/i
 | Network on first load | The two libraries come from a CDN. Vendor them for fully offline use |
 | Unsigned timestamp | If the token has no `gt` or `iat`, freshness uses the link value, which is not signed |
 | Identity | A pass proves the issuer signed it, not that the person showing it is the holder |
+
+## Related Project
+
+[**Credify**](https://github.com/udaycodespace/credify) is the certificate issuing application. Credify Verify validates certificates issued through it.
